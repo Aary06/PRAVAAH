@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # PRAVAAH 2.0 — Flood Risk Intelligence
 
 **From rainfall to risk — before the flood arrives.**
@@ -121,3 +122,7 @@ Before real deployment: assemble provenance-tracked flood-target data, distingui
 ## References
 
 [Vercel Next.js deployment](https://vercel.com/docs/frameworks/full-stack/nextjs) · [Open-Meteo documentation](https://open-meteo.com/en/docs) · [OpenStreetMap attribution](https://www.openstreetmap.org/copyright) · [OSM tile policy](https://operations.osmfoundation.org/policies/tiles/) · [Natural Earth public-domain terms](https://www.naturalearthdata.com/about/terms-of-use/)
+=======
+# PRAVAAH
+AI-powered flash flood prediction and early warning system using multi-source environmental data, IoT sensors, ML risk scoring, GIS mapping, and evacuation support
+>>>>>>> f86da24f56fdc87fbe57052b782b0d9f85673eab
