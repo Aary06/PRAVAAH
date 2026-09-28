@@ -1,0 +1,16 @@
+"use client";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { LayoutDashboard, Map, ChartNoAxesCombined, CloudSun, Building2, Radio, BellRing, Route, History, FlaskConical, SlidersHorizontal, Waves, ArrowUpRight, Triangle, X } from "lucide-react";
+import { useWorkspace } from "./workspace-provider";
+const groups = [
+  { title: "MONITORING", items: [{ href: "/dashboard", label: "Overview", icon: LayoutDashboard }, { href: "/dashboard/map", label: "Live risk map", icon: Map }, { href: "/dashboard/predictions", label: "Predictions", icon: ChartNoAxesCombined }, { href: "/dashboard/weather", label: "Weather intelligence", icon: CloudSun }, { href: "/dashboard/villages", label: "Villages & wards", icon: Building2 }, { href: "/dashboard/sensors", label: "Sensor network", icon: Radio }] },
+  { title: "RESPONSE", items: [{ href: "/dashboard/alerts", label: "Alerts & warnings", icon: BellRing }, { href: "/dashboard/evacuation", label: "Evacuation planner", icon: Route }] },
+  { title: "WORKSPACE", items: [{ href: "/dashboard/history", label: "Event archive", icon: History }, { href: "/dashboard/demo", label: "Simulation studio", icon: FlaskConical }, { href: "/dashboard/settings", label: "Settings & deployment", icon: SlidersHorizontal }] },
+];
+export function Sidebar({ open, close }: { open: boolean; close: () => void }) {
+  const pathname = usePathname();
+  const { session } = useWorkspace();
+  const count = session.alerts.filter(a => a.status === "ACTIVE").length;
+  return <><button tabIndex={open ? 0 : -1} aria-label="Close navigation" className={`sidebar-backdrop ${open ? "visible" : ""}`} onClick={close}/><aside className={`sidebar ${open ? "is-open" : ""}`}><Link href="/dashboard" onClick={close} className="brand"><div className="brand-mark"><Waves size={27} strokeWidth={2.6}/></div><div><strong>PRAVAAH</strong><small>FLOOD RISK INTELLIGENCE</small></div></Link><button className="mobile-sidebar-close icon-button" onClick={close} aria-label="Close navigation"><X size={20}/></button><div className="workspace-label"><span className="workspace-square">P</span><span>Disaster management<small>National demo workspace</small></span><span className="workspace-chevron">⌄</span></div><nav aria-label="Main navigation">{groups.map(group => <div className="nav-group" key={group.title}><div className="nav-section">{group.title}</div>{group.items.map(item => { const active = pathname === item.href || (item.href !== "/dashboard" && pathname.startsWith(item.href)); return <Link key={item.href} href={item.href} onClick={close} className={`nav-item ${active ? "active" : ""}`} aria-current={active ? "page" : undefined}><item.icon size={17}/><span>{item.label}</span>{item.href.endsWith("alerts") && count > 0 && <b className="nav-count">{count}</b>}{item.href.endsWith("demo") && <span className="nav-new">NEW</span>}</Link>; })}</div>)}</nav><div className="sidebar-bottom"><Link className="deploy-card" href="/dashboard/settings" onClick={close}><div><Triangle size={17} fill="currentColor"/><span>Built to go further</span><ArrowUpRight size={15}/></div><p>Vercel-ready. No database.<br/>Your workspace, your control.</p></Link><div className="sidebar-foot"><span className="status-dot"/>PRAVAAH 2.0<span>SIH26192</span></div></div></aside></>;
+}
