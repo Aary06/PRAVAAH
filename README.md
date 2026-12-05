@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+
 # PRAVAAH 2.0 — Flood Risk Intelligence
 
 **From rainfall to risk — before the flood arrives.**
